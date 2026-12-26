@@ -124,7 +124,9 @@ export function Button({
       ) : (
         leftIcon
       )}
-      {children !== undefined && children !== null ? <span>{children}</span> : null}
+      {children !== undefined && children !== null ? (
+        <span className="inline-flex items-center gap-2">{children}</span>
+      ) : null}
       {!isBusy &&
         (arrow ? <ArrowRight aria-hidden="true" className={arrowClassName} /> : rightIcon)}
     </button>

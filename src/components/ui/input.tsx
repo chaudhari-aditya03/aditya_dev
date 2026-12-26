@@ -13,6 +13,7 @@ export function Input({ className, type = "text", ...props }: InputProps) {
         "transition-[border-color,background-color] duration-[var(--dur-fast)] ease-[var(--ease-snap-cubic)]",
         "hover:border-text-faint/80",
         "focus:border-accent-line",
+        "focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-line/70",
         "disabled:cursor-not-allowed disabled:opacity-50",
         "aria-invalid:border-danger aria-invalid:hover:border-danger",
         className,

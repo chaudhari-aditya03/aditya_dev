@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, Map } from "lucide-react";
-import { categoryLabel, DIFFICULTY_LABELS } from "@/config/labels";
+import { categoryLabel } from "@/config/labels";
 import { getVisibleCategories } from "@/features/taxonomy/taxonomy.queries";
 import { getPublishedLearningResources } from "@/features/learning/learning.queries";
 import { learningFilterSchema } from "@/features/learning/learning.schema";
@@ -83,8 +83,7 @@ export default async function LearningPage({ searchParams }: { searchParams: Sea
                 <div className="flex flex-wrap items-center gap-1.5 md:justify-end">
                   <DifficultyBadge level={featuredRoadmap.difficulty} />
                   <span className="font-mono text-[0.625rem] tracking-[0.08em] text-text-muted uppercase">
-                    {DIFFICULTY_LABELS[featuredRoadmap.difficulty]} ·{" "}
-                    {featuredRoadmap.estimatedReadMinutes} min
+                    {featuredRoadmap.estimatedReadMinutes} min read
                   </span>
                 </div>
                 <div className="mt-4 md:text-right">

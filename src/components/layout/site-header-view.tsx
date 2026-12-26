@@ -93,12 +93,13 @@ export function SiteHeaderView({ profile, availability }: SiteHeaderViewProps) {
                       )}
                     >
                       {item.label}
-                      {active ? (
-                        <span
-                          aria-hidden="true"
-                          className="absolute inset-x-3 -bottom-px h-px bg-accent"
-                        />
-                      ) : null}
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          "absolute inset-x-3 -bottom-px h-px origin-center bg-accent transition-[transform,opacity] duration-[var(--dur-base)] ease-[var(--ease-out-cubic)] motion-reduce:transition-none",
+                          active ? "scale-x-100 opacity-100" : "scale-x-0 opacity-0",
+                        )}
+                      />
                     </Link>
                   </li>
                 );

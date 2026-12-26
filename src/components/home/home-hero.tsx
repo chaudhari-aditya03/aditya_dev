@@ -200,7 +200,7 @@ export function HomeHero({
   return (
     <section
       aria-labelledby="hero-title"
-      className="container-page relative pt-8 pb-14 sm:pt-12 lg:pt-12 lg:pb-20"
+      className="container-page relative pt-8 pb-14 sm:pt-12 lg:pt-10 lg:pb-16"
     >
       <div className="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-8">
         {/* Identity column */}
@@ -225,13 +225,13 @@ export function HomeHero({
 
           <h1
             id="hero-title"
-            className="type-hero-display mt-6 max-w-[15.5ch] text-balance text-text sm:max-w-[17ch] lg:max-w-[15ch]"
+            className="type-hero-display mt-5 max-w-[15.5ch] text-balance text-text sm:max-w-[17ch] lg:max-w-[15ch]"
           >
             <AccentText text={HERO_HEADLINE} />
           </h1>
 
           {profile?.role?.trim() || companyName ? (
-            <p className="mt-6 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-base leading-snug font-semibold tracking-[-0.01em] text-text sm:text-[1.0625rem]">
+            <p className="mt-5 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-base leading-snug font-semibold tracking-[-0.01em] text-text sm:text-[1.0625rem]">
               {profile?.role?.trim() ? <span>{profile.role.trim()}</span> : null}
               {profile?.role?.trim() && companyName ? (
                 <span aria-hidden="true" className="text-accent-text">
@@ -277,12 +277,12 @@ export function HomeHero({
           ) : null}
 
           {shortBio ? (
-            <p className="mt-6 max-w-[52ch] text-body-lg leading-relaxed text-text-secondary">
+            <p className="mt-5 max-w-[52ch] text-body-lg leading-relaxed text-text-secondary">
               {shortBio}
             </p>
           ) : null}
 
-          <div className="mt-8 flex flex-col gap-3 min-[480px]:flex-row min-[480px]:flex-wrap min-[480px]:items-center">
+          <div className="mt-7 flex flex-col gap-3 min-[480px]:flex-row min-[480px]:flex-wrap min-[480px]:items-center">
             <Link
               href="#work"
               className={buttonStyles({
@@ -341,7 +341,7 @@ export function HomeHero({
 
           <p
             aria-hidden="true"
-            className="mt-10 hidden items-center gap-3 font-mono text-[0.625rem] leading-none tracking-[0.14em] text-text-muted uppercase lg:flex"
+            className="mt-8 hidden items-center gap-3 font-mono text-[0.625rem] leading-none tracking-[0.14em] text-text-muted uppercase lg:flex"
           >
             <span className="h-px w-10 bg-gradient-to-r from-accent to-transparent" />
             Scroll / 01
@@ -349,12 +349,12 @@ export function HomeHero({
           </p>
         </div>
 
-        {/* Workstation column */}
-        <div className="min-w-0 lg:col-span-5">
+        {/* Workstation column: readouts plate stacked cleanly above the terminal */}
+        <div className="flex min-w-0 flex-col gap-4 lg:col-span-5">
           {deskRows.length > 0 ? (
             <aside
               aria-label="Workspace readouts"
-              className="relative z-0 mx-3 -mb-3 hidden rounded-md border border-border bg-surface-1 px-4 pt-3 pb-8 shadow-panel sm:mx-5 lg:block"
+              className="hidden rounded-md border border-border bg-surface-1 px-5 py-4 shadow-panel lg:block"
             >
               <p className="flex items-center gap-2 font-mono text-[0.625rem] leading-none font-medium tracking-[0.14em] text-text-muted uppercase">
                 <span aria-hidden="true" className="text-accent-cyan">
@@ -375,19 +375,17 @@ export function HomeHero({
             </aside>
           ) : null}
 
-          <div className="relative z-10">
-            <TerminalWindow snapshot={snapshot} variant="hero" />
-          </div>
+          <TerminalWindow snapshot={snapshot} variant="hero" />
 
           {nowBuilding ? (
-            <div className="hidden pt-6 xl:block">
+            <div className="hidden xl:block">
               <div className="ml-auto w-[82%]">
                 <NowBuildingCard item={nowBuilding} compact />
               </div>
             </div>
           ) : null}
           {nowBuilding ? (
-            <div className="pt-4 xl:hidden">
+            <div className="xl:hidden">
               <NowBuildingCard item={nowBuilding} compact />
             </div>
           ) : null}

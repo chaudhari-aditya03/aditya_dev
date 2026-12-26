@@ -236,7 +236,7 @@ export function ContactForm() {
           className={cn(
             inputClassName,
             "w-full resize-y rounded-sm border border-border-strong bg-surface-1 px-3.5 py-3 text-[0.9375rem] leading-relaxed text-text transition-colors placeholder:text-text-faint",
-            "hover:border-text-faint/80 focus:border-accent-line focus:outline-none",
+            "hover:border-text-faint/80 focus:border-accent-line focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-line/70",
             errors.message && "border-danger aria-invalid:border-danger",
           )}
           {...register("message")}
