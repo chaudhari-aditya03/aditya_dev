@@ -1,0 +1,63 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# Testing
+/coverage
+/playwright-report/
+/test-results/
+/blob-report/
+/playwright/.cache/
+
+# Next.js
+/.next/
+/out/
+
+# Production
+/build
+
+# Environment files (never commit real values)
+.env
+.env.*
+!.env.example
+
+# Vercel
+.vercel
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# OS / editor / logs
+.DS_Store
+*.pem
+*.log
+
+# Keys, certificates, and database dumps (never commit)
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+.envrc
+*.dump
+*.bson
+dump/
+mongodump*/
+
+# Local E2E credential fixture: contains the persistent Docker-local test
+# admin password. Refactor to env-based credentials, then remove this line.
+tests/e2e/admin.spec.ts
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.idea/
+.vscode/*
+!.vscode/extensions.json
